@@ -45,6 +45,7 @@ class MiniMathTest {
             System.exit(0);
       } //switch
     } while(true);
+   
   }//main
 } // MiniMathTest
 

@@ -1,34 +1,62 @@
+
 package minimath;
 
 public class MiniMath {
-	
-	/**
-	 * Berechnet die Fakult�t einer Zahl (n!)
-	 * @param n - Angabe der Zahl
-	 * @return n!
-	 */
-	public static int berechneFakultaet(int n){
-		return 0;
-	}
-	
-	/**
-	 * Berechnet die 2er-Potenz einer gegebenen Zahl
-	 * @param n - Angabe der Potenz (max. 31 sonst Integeroverflow)
-	 * @return 2^n 
-	 */
-	public static int berechneZweiHoch(int n){
-		return 0;
-	}
-	
-	/**
-	 * Die Methode berechnet die Summe der Zahlen von 
-	 * 1 bis n (also 1+2+...+(n-1)+n)
-	 * @param n - ober Grenze der Aufsummierung
-	 * @return Summe der Zahlen 1+2+...+(n-1)+n
-	 */
-	public static int berechneSumme(int n){
-		return 0;
-	}
-	
-}
 
+    /**
+     * Berechnet die Fakultät einer Zahl (n!)
+     * @param n Angabe der Zahl
+     * @return n!
+     */
+    public static int berechneFakultaet(int n) {
+        if (n < 0 || n > 12) {
+            throw new IllegalArgumentException("Zahl muss zwischen 0 und 12 liegen!");
+        }
+
+     
+        if (n == 0 || n == 1) {
+            return 1;
+        }
+
+  
+        return n * berechneFakultaet(n - 1);
+    }
+
+    /**
+     * Berechnet die 2er-Potenz einer gegebenen Zahl
+     * @param n Angabe der Potenz
+     * @return 2^n
+     */
+    public static int berechneZweiHoch(int n) {
+        if (n < 0 || n > 30) {
+            throw new IllegalArgumentException("Zahl muss zwischen 0 und 30 liegen!");
+        }
+
+       
+        if (n == 0) {
+            return 1;
+        }
+
+      
+        return 2 * berechneZweiHoch(n - 1);
+    }
+
+    /**
+     * Berechnet die Summe der Zahlen von 1 bis n
+     * @param n obere Grenze der Aufsummierung
+     * @return Summe der Zahlen 1 + 2 + ... + n
+     */
+    public static int berechneSumme(int n) {
+        if (n < 0) {
+            throw new IllegalArgumentException("Zahl darf nicht negativ sein!");
+        }
+
+       
+        if (n == 0) {
+            return 0;
+        }
+
+     
+        return n + berechneSumme(n - 1);
+    }
+}
